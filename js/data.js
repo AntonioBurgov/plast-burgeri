@@ -20,7 +20,7 @@ export const fl=id=>FL.find(f=>f.id===id);
 // един-solo, един-menu или sam-<пластове отдолу нагоре>
 export const parse=id=>{const [k,v,...r]=String(id).split('-');if(r.length||!v)return null;if(k==='sam')return v.length<=TOP&&[...v].every(x=>ADD.includes(x))?{ks:v}:null;return fl(k)&&Object.hasOwn(PACK,v)?{f:fl(k),ks:fl(k).ks,v}:null};
 export const price=id=>{const p=parse(id);return p.f?p.f.p+PACK[p.v]:[...p.ks].reduce((a,k)=>a+LAY[k].p,BUN)};
-export const eur=c=>(c/100).toFixed(2).replace('.',',')+' €';
+export const eur=c=>(c/100).toFixed(2).replace('.',',')+' €';
 export const title=id=>{const p=parse(id);return p.f?p.f.n:'Твоят'};
 export const describe=id=>{const p=parse(id);if(p.f)return PN[p.v];return ADD.map(k=>{const q=[...p.ks].filter(x=>x===k).length;return q?(q>1?q+' × ':'')+LAY[k].n.toLowerCase():''}).filter(Boolean).join(', ')};
 export const high=ks=>['b',...ks].reduce((a,k)=>a+LAY[k].a,LAY.g.h)/100;
