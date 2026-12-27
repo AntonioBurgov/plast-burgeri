@@ -1,3 +1,4 @@
+import {steps} from './steps.js';
 import {$,$$,calm} from './shop.js';import './page.js';import {FL,LAY,BUN,TOP,price,high,layer,eur} from './data.js';
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),N=FL.length,hero=$('.hero'),bg=$$('.bg'),cards=$$('.cards button');let cur=0,lock=0;
 // бургерът пада пласт по пласт в средата, после прави място на текста
@@ -12,7 +13,7 @@ const cv=$('.sparks'),x=cv.getContext('2d');if(!calm){let W,H,D,P=[],on=true,raf
   new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on&&!raf){last=performance.now();raf=requestAnimationFrame(f)}}).observe(hero)}
 // разглобяване със скрола
 const op=$('.open'),ex=$('.ex'),es=$('.ex .st'),sp=$$('span',es),li=$$('.ex li'),ks=['b',...FL[0].ks,'g'];let y=0;const base=ks.map(k=>{const b=(y+LAY[k].d)/100;y+=LAY[k].a;return b}),shut=high(FL[0].ks);
-let q=false;function scroll(){q=false;const r=op.getBoundingClientRect();if(r.bottom<-50||r.top>innerHeight+50)return;const p=calm?1:clamp((-r.top/(r.height-innerHeight)-.08)/.62),e=p*p*(3-2*p);
+let q=false;function scroll(){q=false;const r=op.getBoundingClientRect();if(r.bottom<-50||r.top>innerHeight+50)return;const p=calm?1:clamp(-r.top/(r.height-innerHeight)),e=p;
   const GAP=parseFloat(getComputedStyle(ex).getPropertyValue('--g')),full=(ks.length-1)*GAP+LAY.g.h/100;ex.style.setProperty('--e',e.toFixed(4));ex.style.setProperty('--lift',((1-e)*(full-shut)/2).toFixed(3)+'em');ex.style.setProperty('--s',(1+(1-e)*.42).toFixed(3));sp.forEach((s,i)=>s.style.transform=`translateY(${-((i*GAP-base[i])*e).toFixed(3)}em)`);li.forEach((l,i)=>l.classList.toggle('on',p>.74+i*.036))}
 addEventListener('scroll',()=>{if(!q){q=true;requestAnimationFrame(scroll)}},{passive:true});addEventListener('resize',scroll);scroll();
 // твоят бургер
@@ -26,3 +27,5 @@ bs.addEventListener('click',rm);bs.addEventListener('keydown',e=>{if(e.key==='En
 const SETS=['sdkct','dkcktc','skckctd'];let si=0;$('.fill').addEventListener('click',()=>{my=[...SETS[si++%SETS.length]];draw()});
 btn.addEventListener('click',()=>{if(btn.dataset.add)bd.classList.add('shut')});$('#cart').addEventListener('close',()=>bd.classList.remove('shut'));
 new ResizeObserver(fit).observe(bd);draw();
+// един скрол, цялата анимация
+steps(op,{ms:1900});
